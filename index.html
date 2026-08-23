@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Riza</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fce4ec;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        /* Envelope */
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 210px;
+            background: #f8b6c8;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.5s;
+        }
+
+        /* Letter */
+        .letter {
+            position: absolute;
+            width: 270px;
+            height: 180px;
+            background: white;
+            left: 25px;
+            top: 15px;
+            padding: 15px;
+            box-sizing: border-box;
+            z-index: 1;
+            transition: 0.8s;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Envelope flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #e88da8;
+            transform-origin: top;
+            transition: 0.8s;
+            z-index: 3;
+        }
+
+        /* Heart */
+        .heart {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            color: red;
+            z-index: 4;
+            transition: 0.5s;
+        }
+
+        /* Open animation */
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope.open .letter {
+            top: -150px;
+            height: 300px;
+            z-index: 2;
+        }
+
+        .envelope.open .heart {
+            opacity: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d6336c;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .instruction {
+            margin-top: 30px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="envelope" onclick="openLetter()">
+
+        <!-- Letter -->
+        <div class="letter">
+            <h2>Dear Riza,</h2>
+
+            <p>
+                Hi madam, i miss you :(
+                    How are you dam? I hope you are doing great and that you are happy. 
+                    That's the only thing I want for you, to be happy.    
+            </p>
+            
+            <p>
+                I miss you. Take care always. Kitakits puhon! ❤️
+            </p>
+
+            <p>
+                From,<br>
+                Regyn
+            </p>
+        </div>
+
+        <!-- Envelope flap -->
+        <div class="flap"></div>
+
+        <!-- Heart -->
+        <div class="heart">♥</div>
+
+    </div>
+
+    <div class="instruction">
+        Click the envelope 💌
+    </div>
+
+</div>
+
+<script>
+    function openLetter() {
+        document.querySelector(".envelope").classList.toggle("open");
+    }
+</script>
+
+</body>
+</html>
